@@ -11,7 +11,7 @@ type Config struct {
 type cliCommand struct {
 	Name        string
 	Description string
-	Callback    func(cfg *Config) error
+	Callback    func(cfg *Config, args ...string) error
 }
 
 func GetCommands() map[string]cliCommand {
@@ -25,6 +25,11 @@ func GetCommands() map[string]cliCommand {
 			Name:        "mapb",
 			Description: "Get the previous page of locations",
 			Callback:    commandMapb,
+		},
+		"explore": {
+			Name:        "explore",
+			Description: "explore pokemons in an area",
+			Callback:    commandExplore,
 		},
 		"help": {
 			Name:        "help",

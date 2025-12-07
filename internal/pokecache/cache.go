@@ -18,6 +18,7 @@ type cacheEntry struct {
 func NewCache(interval time.Duration) Cache {
 	c := Cache{
 		cache: make(map[string]cacheEntry),
+		mu:    &sync.RWMutex{},
 	}
 
 	go c.reapLoop(interval)
