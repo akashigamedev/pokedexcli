@@ -11,6 +11,7 @@ import (
 func main() {
 	pokeClient := pokeapi.NewClient(5*time.Second, time.Minute*5)
 	cfg := &commands.Config{
+		Pokedex:       make(map[string]pokeapi.Pokemon),
 		PokeapiClient: pokeClient,
 	}
 	repl.StartRepl(cfg)

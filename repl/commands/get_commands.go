@@ -3,6 +3,7 @@ package commands
 import "github.com/akashigamedev/pokedex/internal/pokeapi"
 
 type Config struct {
+	Pokedex          map[string]pokeapi.Pokemon
 	PokeapiClient    pokeapi.Client
 	NextLocationsURL *string
 	PrevLocationsURL *string
@@ -27,9 +28,14 @@ func GetCommands() map[string]cliCommand {
 			Callback:    commandMapb,
 		},
 		"explore": {
-			Name:        "explore",
-			Description: "explore pokemons in an area",
+			Name:        "explore <location_name>",
+			Description: "explore a location",
 			Callback:    commandExplore,
+		},
+		"catch": {
+			Name:        "catch <pokemon_name>",
+			Description: "Attempt to catch a pokemon",
+			Callback:    commandCatch,
 		},
 		"help": {
 			Name:        "help",
